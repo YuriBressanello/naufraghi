@@ -35,7 +35,7 @@ int menu(int choice){
             "Selezione una delle opzioni del menu [1-3]: ");
     do{
         if(scanf("%d", &choice) != 1) 
-            while((getchar()) != '\n');
+            while(getchar() != '\n');
         if ((choice < 1 || choice > 3)){
             printf("Le opzioni sono da 1 a 3\n");
             printf("1. Nuova partita\n"
@@ -52,6 +52,7 @@ scanf torna >n con n che sta per numeri di valori passati con successo e nel nos
 assegniamo solo un valore; avessi avuto: (scanf("%d %d", a, b)) avrebbe tornato 2; torna 0 se non legge valori
 all'interno dell'if (scanf("%d", &choice) != 1) se è diverso da 1 allora c'è qualcosa che non va, avrò assegnato
 un char per sbaglio o qualcos'altro, il problema è che mi sporca il buffer perciò devo pulirlo 
-con questa istruzione: while((getchar()) != '\n')
-questa istruzione, dall'inizio alla fine legge i caratteri del buffer e gli toglie compreso '\n'
+con questa istruzione: while(getchar() != '\n')
+questa istruzione, dall'inizio alla fine legge i caratteri del buffer e gli toglie compreso '\n' e si ferma
+appunto appena dopo aver eliminato '\n', esce dal loop quando trova '\n'
 usarlo dopo scanf aiuta il developer a pulire il buffer ed avere un input pulito
