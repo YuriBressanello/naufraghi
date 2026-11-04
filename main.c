@@ -10,16 +10,8 @@ int menu(int choice){
             "3. Esci\n"
             "Selezione una delle opzioni del menu [1-3]: ");
     do{
-        //scanf torna >n con n che sta per numeri di valori passati con successo
-        //nel nostro caso torna 1, assegniamo solo un valore
-        //torna 0 se non legge valori
-        if(scanf("%d", &choice) != 1) //se è diverso da 1 allora c'è qualcosa che non va, avrò assegnato
-                                      //un char per sbaglio o qualcos'altro, il problema è che mi sporca il
-                                      //buffer perciò devo pulirlo con questa istruzione
-            while((getchar()) != '\n'); //questa istruzione, dall'inizio alla fine legge i caratteri del buffer e
-                                        //gli toglie compreso '\n'
-                                        //usarlo dopo scanf aiuta il developer a pulire il buffer ed avere 
-                                        //input pulito
+        if(scanf("%d", &choice) != 1)
+            while(getchar() != '\n');
         if ((choice < 1 || choice > 3)){
             printf("Le opzioni sono da 1 a 3\n");
             printf("1. Nuova partita\n"
