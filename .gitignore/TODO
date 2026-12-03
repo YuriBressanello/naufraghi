@@ -1,1 +1,4 @@
+Da aggiungere
+Nella funziona "partita(void)" creare il loop fino a che "giorni" non arriva a 30
+Creare if che se soddisfatti chiamano la funzione della scelta giornaliera corrispondente (circa 6 if)
 
