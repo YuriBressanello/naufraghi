@@ -92,7 +92,7 @@ int main(){
         printf("Naufrago %d, punti salute %d\n", vector->naufraghi[i].nome, vector->naufraghi[i].punti_salute);
 
     //vector è solo un puntatore, non un array, perciò con -> accedo ai suoi elementi
-
+    //avrebbe potuto avere più posizioni se in create_vector() avrei allocato malloc(n * sizeof(vector_naufraghi), ma ne ho allocata solo 1 quindi ho solo 1 posizione
     return 0;
 
 }
