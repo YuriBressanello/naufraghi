@@ -91,6 +91,8 @@ int main(){
     for(size_t i = 0; i < vector->size; i++)
         printf("Naufrago %d, punti salute %d\n", vector->naufraghi[i].nome, vector->naufraghi[i].punti_salute);
 
+    //vector è solo un puntatore, non un array, perciò con -> accedo ai suoi elementi
+
     return 0;
 
 }
