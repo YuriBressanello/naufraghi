@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <stdbool.h>
 
 int contatore_universale = 1;
 
@@ -30,9 +31,29 @@ naufrago* aggiungi_naufrago(naufrago* head, naufrago* nuovo){
     return head;
 }
 
+typedef struct magazzino{
+    int cibo;
+    int acqua;
+    int legno;
+    int corda;
+    bool oggetto;
+}magazzino;
+
+magazzino* crea_magazzino(void){ //di tipo magazzino* così nel main ho
+                                 //magazzino* m = crea_magazzino()
+                                 //mi passa l'indirizzo di m creato nell'heap così ho già un puntatore ed è più comodo se dovessi passarlo ad altre funzioni, passo m e non &m basta che poi lo dereferenzio con ->
+    magazzino* m = malloc(sizeof(magazzino)); 
+    if(m==NULL) return NULL;
+    m->cibo = 8;
+    m->acqua = 8;
+    m->legno = 0;
+    m->corda = 0;
+    m->oggetto = 0;
+    return m;
+}
+
 int main(){
 
-    naufrago* head = crea_naufrago();
     
 
     return 0;
