@@ -1,6 +1,9 @@
-Da aggiungere funzioni:
+Da aggiungere funzioni in list.c:
 
 - che rimuove un naufrago
 - che stampa la squadra
 - che libera l'heap
 
+in main.c:
+
+- trovare un modo per splittare menu_partita
