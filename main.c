@@ -1,47 +1,58 @@
 #include <stdio.h>
+#include <stdlib.h>
+#include <stdbool.h>
 
 int contatore_universale = 1;
-int giorno_iniziale = 1;
+int giorni_trascorsi = 1;
 
-struct naufrago{
-
+typedef struct naufrago{
     int nome;
     int punti_salute;
+    struct naufrago* next;
+}naufrago;
 
-};
+naufrago* crea_naufrago(void){
+    naufrago* n = malloc(sizeof(naufrago));
+    if(n==NULL) return NULL;
+    n->nome = contatore_universale;
+    contatore_universale += 1;
+    n->punti_salute = 10;
+    n->next = NULL;
+    return n;
+}
 
-struct magazzino_accampamento{
-    
+naufrago* aggiungi_naufrago(naufrago* head, naufrago* nuovo){
+    naufrago* appoggio = head;
+    if(appoggio == NULL) return nuovo;
+    while(appoggio->next!=NULL){
+        appoggio = appoggio->next;
+    }
+    appoggio->next = nuovo;
+    return head;
+}
+
+typedef struct magazzino{
     int cibo;
     int acqua;
     int legna;
     int corda;
+    bool oggetto;
+}magazzino;
 
-};
-
-struct naufrago crea_naufrago(void){
-    struct naufrago naufragoX;
-    naufragoX.nome = contatore_universale++;
-    naufragoX.punti_salute = 0;
-    
-    return naufragoX;
-
+magazzino* crea_magazzino(void){
+    magazzino* m = malloc(sizeof(magazzino)); 
+    if(m==NULL) return NULL;
+    m->cibo = 8;
+    m->acqua = 8;
+    m->legna = 0;
+    m->corda = 0;
+    m->oggetto = 0;
+    return m;
 }
 
-struct magazzino_accampamento crea_magazzino(void){
-    
-    struct magazzino_accampamento magazzino;
-    magazzino.cibo = 8;
-    magazzino.acqua = 8;
-    magazzino.legna = 0;
-    magazzino.corda = 0;
 
-    return magazzino;
-
-}
-
-int menu_partita(int giorni, int scelta_giornaliera, struct magazzino_accampamento magazzino){
-    printf("Giorno %d su 30 | Naufraghi vivi %d | Cibo %d | Acqua %d | Legna %d | Corda %d\n", giorni, 4, magazzino.cibo, magazzino.acqua, magazzino.legna, magazzino.corda);
+int menu_partita(int giorni, int scelta_giornaliera, magazzino* mgzn){
+    printf("Giorno %d su 30 | Naufraghi vivi %d | Cibo %d | Acqua %d | Legna %d | Corda %d\n", giorni, 4, mgzn->cibo, mgzn->acqua, mgzn->legna, mgzn->corda);
     printf("Oggetti chiave trovati: ");
     printf("Menu dell'accampamento:\n"
         "1. Intraprendi una spedizione\n"
@@ -71,12 +82,31 @@ int menu_partita(int giorni, int scelta_giornaliera, struct magazzino_accampamen
 
 }
 
+void sera(){
+    giorni_trascorsi += 1;
+}
+
+void spedizione();
+
 void partita(void){
-    struct magazzino_accampamento magazzino = crea_magazzino();
-    int giorni = giorno_iniziale;
-    giorno_iniziale += 1;
+    int giorni = giorni_trascorsi;
+    magazzino* mgzn = crea_magazzino();
     int scelta_generale = 0;
-    int scelta_giornaliera = menu_partita(giorni, scelta_generale, magazzino);
+    int scelta_giornaliera = menu_partita(giorni, scelta_generale, mgzn);
+    if(scelta_giornaliera == 1){
+        spedizione();
+        sera();
+    } else if (scelta_giornaliera == 2){
+
+    } else if (scelta_giornaliera == 3){
+
+    } else if (scelta_giornaliera == 4){
+
+    } else if (scelta_giornaliera == 5){
+
+    } else if (scelta_giornaliera == 6){
+
+    }
 }
 
 int main(){
