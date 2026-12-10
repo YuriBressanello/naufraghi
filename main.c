@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include <time.h>
 
 int contatore_universale = 1;
 int giorni_trascorsi = 1;
@@ -51,7 +52,7 @@ magazzino* crea_magazzino(void){
 }
 
 
-int menu_partita(int giorni, magazzino* mgzn){
+int menu_accampamento(int giorni, magazzino* mgzn){
     printf("Giorno %d su 30 | Naufraghi vivi %d | Cibo %d | Acqua %d | Legna %d | Corda %d\n", giorni, 4, mgzn->cibo, mgzn->acqua, mgzn->legna, mgzn->corda);
     printf("Oggetti chiave trovati: ");
     printf("Menu dell'accampamento:\n"
@@ -91,10 +92,55 @@ void spedizione(void){
     printf("OK");
 }
 
+void stampa_mappa_visibile(char matrix[][9]){
+
+    printf("  0 1 2 3 4 5 6 7 8\n");
+    for(int i = 0; i < 9; i++){
+        printf("%d ", i);
+        for(int c = 0; c < 9; c++){
+            printf("%c", matrix[i][c]);
+            if(c!=8)
+                printf(" ");
+        }
+        printf("\n");
+    }
+
+}
+
+void mappa(char matrix[][9]){
+    matrix[4][4] = '@';
+    //1-2 foresta
+    //3 palude
+    //4 collina
+    //5 sorgente
+    //6 sentiero
+    char terreni [] = {' ', 'f', 'f', 'p', 'c', 'o', '-'}; //indice 0 usato per allineare i risultati del dado con matrix[i][c] = terreni[lancio dado], dalla scelta del dado non uscirà mai 0
+    for(int i = 0; i < 9; i++){
+        for(int c = 0; c < 9; c++){
+            if(i==0 || i==8 || c==0 || c==8){
+                matrix[i][c] = 'b';
+            }
+            else if(i!=4 || c!=4){
+                int lancio_dado = rand() % 6 + 1;
+                matrix[i][c] = terreni[lancio_dado];
+            }
+        }
+    }
+
+    stampa_mappa_visibile(matrix);
+}
+
 void partita(void){
     int giorni = giorni_trascorsi;
     magazzino* mgzn = crea_magazzino();
-    int scelta_giornaliera = menu_partita(giorni, mgzn);
+    char matrix [9][9];
+    mappa(matrix);
+    naufrago* head = NULL;
+    for(int i = 0; i < 4; i++){
+        naufrago* nuovo = crea_naufrago();
+        head = aggiungi_naufrago(head, nuovo);
+    }
+    int scelta_giornaliera = menu_accampamento(giorni, mgzn);
     if(scelta_giornaliera == 1){
         spedizione();
         sera();
@@ -132,6 +178,7 @@ int main(){
         }
     }while(scelta < 1 || scelta > 3);
     
+    srand(time(NULL)); //mi serve per tutti i tiri dei dadi
     if(scelta == 1){
         partita();      
     } else if(scelta == 2){
