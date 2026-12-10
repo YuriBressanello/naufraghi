@@ -6,4 +6,7 @@ Da aggiungere funzioni in list.c:
 
 in main.c:
 
-- trovare un modo per splittare menu_partita
+- trovare un modo se riesci, ottimizzando il codice, per splittare menu partita
+- dentro mappa() gestisci i casi dei
+    * luoghi speciali
+    * visibilità dei terreni (?, ecc) (aiutati con una matrice di supporto)
