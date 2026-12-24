@@ -8,5 +8,4 @@ in main.c:
 
 - trovare un modo se riesci, ottimizzando il codice, per splittare menu partita
 - dentro mappa() gestisci i casi dei
-    * luoghi speciali
-    * visibilità dei terreni (?, ecc) (aiutati con una matrice di supporto)
+    * visibilità dei terreni (?, lettere maiuscole, ecc) (aiutati con una matrice di supporto)

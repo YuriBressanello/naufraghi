@@ -127,6 +127,62 @@ void mappa(char matrix[][9]){
         }
     }
 
+    //LUOGHI SPECIALI
+    //r --> relitto, l --> faro, g --> grotta, t --> tana
+    bool luogo_speciale = true;
+    int riga = rand()%9; //0-9
+    int colonna = rand()%2 * 8; // 1 o 8
+    matrix[riga][colonna] = 'r';
+
+    do{
+        int riga = rand()%9;
+        int colonna = rand()%2 * 8;
+        if(matrix[riga][colonna]!='r'){
+            matrix[riga][colonna] = 'l';
+            luogo_speciale = false;
+        }
+    }while(luogo_speciale);
+
+    luogo_speciale = true;
+
+    do{
+        int riga = rand()%7 + 1;
+        int colonna = rand()%7 + 1;
+        if(abs(riga-4) + abs(colonna-4) >= 3){
+            matrix[riga][colonna] = 'g';
+            luogo_speciale = false;
+        }
+    }while(luogo_speciale);
+
+    luogo_speciale = true;
+
+    do{
+        int riga = rand()%7 + 1;
+        int colonna = rand()%7 + 1;
+        if(abs(riga-4) + abs(colonna-4) >= 3 && matrix[riga][colonna]!='g'){
+            matrix[riga][colonna] = 't';
+            luogo_speciale = false;
+        }
+    }while(luogo_speciale);
+
+    //cerchiamo sorgente
+    bool trova_sorgente = false;
+    for(int i = 0; i < 9; i++)
+        for(int c = 0; c < 9; c++)
+            if(matrix[i][c] == 'o')
+                trova_sorgente = true;
+
+    if(!trova_sorgente){
+        do{
+            riga = rand()%7 + 1;
+            colonna = rand()%7 + 1;
+            if(matrix[riga][colonna] != 'g' && matrix[riga][colonna] != 't' && matrix[riga][colonna] != '@'){
+                matrix[riga][colonna] = 'o';
+                trova_sorgente = false;
+            } else trova_sorgente = true;
+        }while(trova_sorgente);
+    }
+        
     stampa_mappa_visibile(matrix);
 }
 
