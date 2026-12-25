@@ -41,8 +41,21 @@ void sera(void){
     giorni_trascorsi += 1;
 }
 
-void spedizione(void){
-    printf("OK");
+void spedizione(naufrago* head){
+    printf("Scegli un naufrago, ne devi scegliere uno con almeno 3 punti salute, queste sono le statistiche:\n");
+    stampa_squadra(head);
+    printf("Scegli in base al nome (numero da 1 a %d): ", contatore_universale-1);
+    int risposta;
+    do{
+        if(scanf("%d", &risposta) != 1){
+            while(getchar()!='\n');
+            printf("Inserire un numero da 1 a %d per il naufrago voluto!\n", contatore_universale-1);
+            risposta = 0; //così il ciclo è obbligato a ripetersi
+        }
+        if((risposta < 1 || risposta > contatore_universale-1))
+            printf("Scegli in base al nome (numero da 1 a %d): ", contatore_universale-1);    
+        
+    }while(risposta < 1 || risposta > contatore_universale-1);
 }
 
 void partita(void){
@@ -59,7 +72,7 @@ void partita(void){
     }
     int scelta_giornaliera = menu_accampamento(giorni, mgzn);
     if(scelta_giornaliera == 1){
-        spedizione();
+        spedizione(head);
         sera();
     } else if (scelta_giornaliera == 2){
 

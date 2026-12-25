@@ -1,10 +1,8 @@
 Da aggiungere funzioni in list.c:
 
 - che rimuove un naufrago
-- che stampa la squadra
 - che libera l'heap
 
-in main.c:
-
-- trovare un modo se riesci, ottimizzando il codice, per splittare menu partita
-- aggiungere la parte in mappa dove se scopri una casella del sentiero lo scopri tutto
+da aggiungere in gioco.c
+ * spedizione():
+    - controlla se il naufrago scelto ha almeno 3 punti salute e continua con la spedizione (passi)

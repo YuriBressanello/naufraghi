@@ -34,3 +34,10 @@ magazzino* crea_magazzino(void){
     m->oggetto = 0;
     return m;
 }
+
+void stampa_squadra(naufrago* head){
+    while(head!=NULL){
+        printf("Naufrago %d; punti salute %d\n", head->nome, head->punti_salute);
+        head = head->next;
+    }
+}
