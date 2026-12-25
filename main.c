@@ -198,6 +198,19 @@ void mappa(char matrix[][9], int visibilita[][9]){
     stampa_mappa_visibile(matrix, visibilita);
 }
 
+void rivela_sentiero(char matrix[][9], int visibilita[][9], int riga, int colonna){
+    if(riga > 8 || colonna > 8 || riga < 0 || colonna < 0) return; //sforo i bordi della mappa
+    if(matrix[riga][colonna] != '-') return; //se non è un sentiero esci
+    if(visibilita[riga][colonna] != 0) return; //se questa casella è già stata rivelata/visitata esci
+
+    visibilita[riga][colonna] = 1;
+
+    rivela_sentiero(matrix, visibilita, riga+1, colonna); //giu
+    rivela_sentiero(matrix, visibilita, riga-1, colonna); //su
+    rivela_sentiero(matrix, visibilita, riga, colonna+1); //destra
+    rivela_sentiero(matrix, visibilita, riga, colonna-1); //sinistra
+}
+
 void partita(void){
     int giorni = giorni_trascorsi;
     magazzino* mgzn = crea_magazzino();
