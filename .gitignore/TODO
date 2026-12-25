@@ -7,5 +7,4 @@ Da aggiungere funzioni in list.c:
 in main.c:
 
 - trovare un modo se riesci, ottimizzando il codice, per splittare menu partita
-- dentro mappa() gestisci i casi dei
-    * visibilità dei terreni (?, lettere maiuscole, ecc) (aiutati con una matrice di supporto)
+- aggiungere la parte in mappa dove se scopri una casella del sentiero lo scopri tutto
