@@ -2,6 +2,7 @@
 #include <stdlib.h>
 #include <stdbool.h>
 #include <time.h>
+#include <ctype.h>
 
 int contatore_universale = 1;
 int giorni_trascorsi = 1;
@@ -92,13 +93,23 @@ void spedizione(void){
     printf("OK");
 }
 
-void stampa_mappa_visibile(char matrix[][9]){
+void stampa_mappa_visibile(char matrix[][9], int visibilita[][9]){
 
+    //0 --> ?, 1 --> rivelata ma non visitata, 2 --> scoperta
     printf("  0 1 2 3 4 5 6 7 8\n");
     for(int i = 0; i < 9; i++){
         printf("%d ", i);
         for(int c = 0; c < 9; c++){
-            printf("%c", matrix[i][c]);
+            if(visibilita[i][c] == 0)
+                printf("%c", '?');
+            else if(visibilita[i][c] == 1)
+                printf("%c", matrix[i][c]);
+            else {
+                if(matrix[i][c] == '-')
+                    printf("%c", '=');
+                else
+                    printf("%c", toupper(matrix[i][c]));
+            }
             if(c!=8)
                 printf(" ");
         }
@@ -107,7 +118,8 @@ void stampa_mappa_visibile(char matrix[][9]){
 
 }
 
-void mappa(char matrix[][9]){
+
+void mappa(char matrix[][9], int visibilita[][9]){
     matrix[4][4] = '@';
     //1-2 foresta
     //3 palude
@@ -183,14 +195,16 @@ void mappa(char matrix[][9]){
         }while(trova_sorgente);
     }
         
-    stampa_mappa_visibile(matrix);
+    stampa_mappa_visibile(matrix, visibilita);
 }
 
 void partita(void){
     int giorni = giorni_trascorsi;
     magazzino* mgzn = crea_magazzino();
     char matrix [9][9];
-    mappa(matrix);
+    int visibilita[9][9] = {0};
+    visibilita[4][4] = 2;
+    mappa(matrix, visibilita);
     naufrago* head = NULL;
     for(int i = 0; i < 4; i++){
         naufrago* nuovo = crea_naufrago();

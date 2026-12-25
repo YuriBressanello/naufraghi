@@ -1,5 +1,9 @@
 -MAPPA:
-    per generare la grotta o la tana, visto che deve essere a 3 passi dall'accampamento, uso l'algoritmo de "la distanza di Manhattan" che principalmente dice il numero minimo di passi per andare da un punto a un altro su una griglia quando ci si può muovere solo in orizzontale e verticale
+    * per generare la grotta o la tana, visto che deve essere a 3 passi dall'accampamento, uso l'algoritmo de "la distanza di Manhattan" che principalmente dice il numero minimo di passi per andare da un punto a un altro su una griglia quando ci si può muovere solo in orizzontale e verticale
     La formula è la seguente: d = |r1-r2| + |c1-c2| (dove r è per riga e c per colonna)
     e visto che nella mia mappa il centro è (4,4) la formula diventa d = |r1-4| + |c1-4|
     Cioè: io dal centro posso posizionare il luogo se la distanza generata è minimo di 3
+
+    * la visibilità della mappa dipende da 0 --> ?, 1 --> rivelata, 2 --> esplorata
+    uso una matrice di supporto chiamata visibilita dove inizialmente è tutta '?' (tranne [4][4] che è l'accampamento, man mano che il naufrago esplorerà le zone i vari quadrati diventeranno o rivelati (1) o esplorati (2)
+    non creo un array con malloc perchè non lo devo restituire da nessuna parte ma passo direttamente i puntatori che operano sull'array
