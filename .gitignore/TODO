@@ -5,4 +5,4 @@ Da aggiungere funzioni in list.c:
 
 da aggiungere in gioco.c
  * spedizione():
-    - controlla se il naufrago scelto ha almeno 3 punti salute e continua con la spedizione (passi)
+    - continua con la spedizione (passi, wasd)

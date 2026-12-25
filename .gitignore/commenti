@@ -7,3 +7,6 @@
     * la visibilità della mappa dipende da 0 --> ?, 1 --> rivelata, 2 --> esplorata
     uso una matrice di supporto chiamata visibilita dove inizialmente è tutta '?' (tranne [4][4] che è l'accampamento, man mano che il naufrago esplorerà le zone i vari quadrati diventeranno o rivelati (1) o esplorati (2)
     non creo un array con malloc perchè non lo devo restituire da nessuna parte ma passo direttamente i puntatori che operano sull'array
+
+-SPEDIZIONE
+    nell'if(scelto == NULL || scelto->punti_salute < 3) metto scelto == NULL a sx perchè se avessi un naufrago che non esiste più e leggessi i suoi punti salute, visto che non esiste più mi darebbe un errore di segmentation fault (non può leggere una cosa che non c'è più)

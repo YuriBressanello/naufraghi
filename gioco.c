@@ -52,9 +52,17 @@ void spedizione(naufrago* head){
             printf("Inserire un numero da 1 a %d per il naufrago voluto!\n", contatore_universale-1);
             risposta = 0; //così il ciclo è obbligato a ripetersi
         }
-        if((risposta < 1 || risposta > contatore_universale-1))
+        if(risposta < 1 || risposta > contatore_universale-1)
             printf("Scegli in base al nome (numero da 1 a %d): ", contatore_universale-1);    
-        
+
+        else{
+            naufrago* scelto = trova_naufrago(head, risposta);
+            if(scelto == NULL || scelto->punti_salute<3){
+                printf("Spiacenti ma il naufrago appena scelto non ha sufficiente salute per eseguire la spedizione, sceglierne un altro\n");
+                risposta = 0;
+                printf("Scegli in base al nome (numero da 1 a %d): ", contatore_universale-1);
+            }
+        }
     }while(risposta < 1 || risposta > contatore_universale-1);
 }
 

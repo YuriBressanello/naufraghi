@@ -41,3 +41,14 @@ void stampa_squadra(naufrago* head){
         head = head->next;
     }
 }
+
+naufrago* trova_naufrago(naufrago* head, int n){
+    naufrago* curr = head;
+    while(curr != NULL){
+        if(curr->nome == n)
+            return curr;
+        else
+            curr = curr->next;
+    }
+    return NULL;
+}
