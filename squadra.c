@@ -1,0 +1,36 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "squadra.h"
+
+int contatore_universale = 1;
+
+naufrago* crea_naufrago(void){
+    naufrago* n = malloc(sizeof(naufrago));
+    if(n==NULL) return NULL;
+    n->nome = contatore_universale;
+    contatore_universale += 1;
+    n->punti_salute = 10;
+    n->next = NULL;
+    return n;
+}
+
+naufrago* aggiungi_naufrago(naufrago* head, naufrago* nuovo){
+    naufrago* appoggio = head;
+    if(appoggio == NULL) return nuovo;
+    while(appoggio->next!=NULL){
+        appoggio = appoggio->next;
+    }
+    appoggio->next = nuovo;
+    return head;
+}
+
+magazzino* crea_magazzino(void){
+    magazzino* m = malloc(sizeof(magazzino)); 
+    if(m==NULL) return NULL;
+    m->cibo = 8;
+    m->acqua = 8;
+    m->legna = 0;
+    m->corda = 0;
+    m->oggetto = 0;
+    return m;
+}
