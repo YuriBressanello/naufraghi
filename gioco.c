@@ -41,7 +41,7 @@ void sera(void){
     giorni_trascorsi += 1;
 }
 
-void spedizione(naufrago* head){
+void spedizione(naufrago* head, char matrix[][9], int visibilita[][9]){
     printf("Scegli un naufrago, ne devi scegliere uno con almeno 3 punti salute, queste sono le statistiche:\n");
     stampa_squadra(head);
     printf("Scegli in base al nome (numero da 1 a %d): ", contatore_universale-1);
@@ -64,6 +64,79 @@ void spedizione(naufrago* head){
             }
         }
     }while(risposta < 1 || risposta > contatore_universale-1);
+
+    int riga = 4;
+    int colonna = 4;
+    int countW = 1;
+    int countA = 1;
+    int countS = 1;
+    int countD = 1;
+    for(int i = 1; i < 9; i++){
+        printf("Selezionare una direzione di marcia: ");
+        char direzione = 0;
+        if(scanf(" %c", &direzione) != 1){ //salto uno spazio per non leggere valori sporchi dal buffer
+            while(getchar() != '\n');
+            printf("Le direzioni possono essere:\n"
+                    "W --> su\n"
+                    "A --> sinistra\n"
+                    "S --> giu\n"
+                    "D --> destra\n");
+        } else if(direzione == 'w'){
+            if(riga-1 == -1){
+                printf("Sei uscito dalla mappa! Selezionare un'altra via\n");
+                i -= 1;
+            } else {
+                if(matrix[riga-1][colonna] == '-'){
+                    rivela_sentiero(matrix, visibilita, riga-1, colonna);
+                }
+                visibilita[riga-1][colonna] = 2;
+                riga -= 1;
+                countW += 1;
+                stampa_mappa_visibile(matrix, visibilita, riga, colonna);
+            }
+        } else if(direzione == 'a'){
+            if(colonna-1 == -1){
+                printf("Sei uscito dalla mappa! Selezionare un'altra via\n");
+                i -= 1;
+            } else {
+                if(matrix[riga][colonna-1] == '-'){
+                    rivela_sentiero(matrix, visibilita, riga, colonna-1);
+                }
+                visibilita[riga][colonna-1] = 2;
+                colonna -= 1;
+                countA += 1;
+                stampa_mappa_visibile(matrix, visibilita, riga, colonna);
+            }
+        } else if(direzione == 's'){
+            if(riga+1 == 9){
+                printf("Sei uscito dalla mappa! Selezionare un'altra via\n");
+                i -= 1;
+            } else {
+                if(matrix[riga+1][colonna] == '-'){
+                    rivela_sentiero(matrix, visibilita, riga+1, colonna);
+                }
+                visibilita[riga+1][colonna] = 2;
+                riga += 1;
+                countS += 1;
+                stampa_mappa_visibile(matrix, visibilita, riga, colonna);
+            }
+        } else if(direzione == 'd'){
+            if(colonna+1 == 9){
+                printf("Sei uscito dalla mappa! Selezionare un'altra via\n");
+                i -= 1;
+            } else {
+                if(matrix[riga][colonna+1] == '-'){
+                    rivela_sentiero(matrix, visibilita, riga, colonna+1);
+                }
+                visibilita[riga][colonna+1] = 2;
+                colonna += 1;
+                countD += 1;
+                stampa_mappa_visibile(matrix, visibilita, riga, colonna);
+            }
+        } else if(direzione == 'r')
+            break;
+    }
+
 }
 
 void partita(void){
@@ -80,7 +153,7 @@ void partita(void){
     }
     int scelta_giornaliera = menu_accampamento(giorni, mgzn);
     if(scelta_giornaliera == 1){
-        spedizione(head);
+        spedizione(head, matrix, visibilita);
         sera();
     } else if (scelta_giornaliera == 2){
 

@@ -4,14 +4,16 @@
 #include <ctype.h>
 #include "mappa.h"
 
-void stampa_mappa_visibile(char matrix[][9], int visibilita[][9]){
+void stampa_mappa_visibile(char matrix[][9], int visibilita[][9], int riga, int colonna){
 
     //0 --> ?, 1 --> rivelata ma non visitata, 2 --> scoperta
     printf("  0 1 2 3 4 5 6 7 8\n");
     for(int i = 0; i < 9; i++){
         printf("%d ", i);
         for(int c = 0; c < 9; c++){
-            if(visibilita[i][c] == 0)
+            if(i == riga && c == colonna){
+                printf("#");
+            }else if(visibilita[i][c] == 0)
                 printf("%c", '?');
             else if(visibilita[i][c] == 1)
                 printf("%c", matrix[i][c]);
@@ -105,7 +107,7 @@ void mappa(char matrix[][9], int visibilita[][9]){
         }while(trova_sorgente);
     }
         
-    stampa_mappa_visibile(matrix, visibilita);
+    stampa_mappa_visibile(matrix, visibilita, 4, 4);
 }
 
 void rivela_sentiero(char matrix[][9], int visibilita[][9], int riga, int colonna){
