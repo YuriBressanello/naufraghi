@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "gioco.h"
 #include "squadra.h"
 #include "mappa.h"
@@ -65,6 +66,7 @@ void spedizione(naufrago* head, char matrix[][9], int visibilita[][9]){
         }
     }while(risposta < 1 || risposta > contatore_universale-1);
 
+    naufrago* scelto = trova_naufrago(head, risposta);
     int riga = 4;
     int colonna = 4;
     int countW = 1;
@@ -86,8 +88,10 @@ void spedizione(naufrago* head, char matrix[][9], int visibilita[][9]){
                 printf("Sei uscito dalla mappa! Selezionare un'altra via\n");
                 i -= 1;
             } else {
+                printf("Mappa dell'isola - Giorno %d | Passi: %d | Naufrago %d (%d vita)\n", giorni_trascorsi, i, scelto->nome, scelto->punti_salute);
                 if(matrix[riga-1][colonna] == '-'){
                     rivela_sentiero(matrix, visibilita, riga-1, colonna);
+                    printf("Hai visitato un sentiero, ti viene rivelato il percorso\n");
                 }
                 visibilita[riga-1][colonna] = 2;
                 riga -= 1;
@@ -98,9 +102,11 @@ void spedizione(naufrago* head, char matrix[][9], int visibilita[][9]){
             if(colonna-1 == -1){
                 printf("Sei uscito dalla mappa! Selezionare un'altra via\n");
                 i -= 1;
-            } else {
+            } else {    
+                printf("Mappa dell'isola - Giorno %d | Passi: %d | Naufrago %d (%d vita)\n", giorni_trascorsi, i, scelto->nome, scelto->punti_salute);
                 if(matrix[riga][colonna-1] == '-'){
                     rivela_sentiero(matrix, visibilita, riga, colonna-1);
+                    printf("Hai visitato un sentiero, ti viene rivelato il percorso\n");
                 }
                 visibilita[riga][colonna-1] = 2;
                 colonna -= 1;
@@ -112,8 +118,10 @@ void spedizione(naufrago* head, char matrix[][9], int visibilita[][9]){
                 printf("Sei uscito dalla mappa! Selezionare un'altra via\n");
                 i -= 1;
             } else {
+                printf("Mappa dell'isola - Giorno %d | Passi: %d | Naufrago %d (%d vita)\n", giorni_trascorsi, i, scelto->nome, scelto->punti_salute);
                 if(matrix[riga+1][colonna] == '-'){
                     rivela_sentiero(matrix, visibilita, riga+1, colonna);
+                    printf("Hai visitato un sentiero, ti viene rivelato il percorso\n");
                 }
                 visibilita[riga+1][colonna] = 2;
                 riga += 1;
@@ -125,16 +133,29 @@ void spedizione(naufrago* head, char matrix[][9], int visibilita[][9]){
                 printf("Sei uscito dalla mappa! Selezionare un'altra via\n");
                 i -= 1;
             } else {
+                printf("Mappa dell'isola - Giorno %d | Passi: %d | Naufrago %d (%d vita)\n", giorni_trascorsi, i, scelto->nome, scelto->punti_salute);
                 if(matrix[riga][colonna+1] == '-'){
                     rivela_sentiero(matrix, visibilita, riga, colonna+1);
+                    printf("Hai visitato un sentiero, ti viene rivelato il percorso\n");
                 }
                 visibilita[riga][colonna+1] = 2;
                 colonna += 1;
                 countD += 1;
                 stampa_mappa_visibile(matrix, visibilita, riga, colonna);
             }
-        } else if(direzione == 'r')
+        } else if(direzione == 'r'){
+            stampa_mappa_visibile(matrix, visibilita, -1, -1);
+            printf("Ritorni all'accampamento\n");
             break;
+        } else {
+            printf("Le direzioni possono essere:\n"
+                    "W --> su\n"
+                    "A --> sinistra\n"
+                    "S --> giu\n"
+                    "D --> destra\n");
+            i -= 1;
+            while(getchar() != '\n');
+        }
     }
 
 }

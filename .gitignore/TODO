@@ -5,5 +5,4 @@ Da aggiungere funzioni in list.c:
 
 da aggiungere in gioco.c
  * spedizione():
-    - aggiorna la grafica di quando il naufrago esplora la mappa (Mappa dell'isola - Giorno 1...)
-    - se scelgo una direzione, per esempio: wbucneoecre oppure un numero a caso; mi va in tilt il programma, buffer, risolvi
+    - se nella direzione scrivo "wciao, sciao" mi legge il primo carattere, se riesci metti apposto sta roba sennò no
