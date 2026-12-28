@@ -1,11 +1,41 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <time.h>
 #include "gioco.h"
 #include "squadra.h"
 #include "mappa.h"
 
 int giorni_trascorsi = 1;
+
+void menu_principale(void){
+    printf("Menu principale:\n"
+            "1. Nuova partita\n"
+            "2. Crediti\n"
+            "3. Esci\n"
+            "Selezione una delle opzioni del menu [1-3]: ");
+    int scelta;
+    do{
+        if(scanf("%d", &scelta) != 1)
+            while(getchar() != '\n');
+        if ((scelta < 1 || scelta > 3)){
+            printf("Le opzioni sono da 1 a 3\n");
+            printf("1. Nuova partita\n"
+                    "2. Crediti\n"
+                    "3. Esci\n"
+                    "Selezione una delle opzioni del menu[1-3]: ");
+        }
+    }while(scelta < 1 || scelta > 3);
+    
+    srand(time(NULL)); //mi serve per tutti i tiri dei dadi
+    if(scelta == 1){
+        partita();      
+    } else if(scelta == 2){
+        return;
+    } else {
+        return;
+    }
+}
 
 int menu_accampamento(int giorni, magazzino* mgzn){
     printf("Giorno %d su 30 | Naufraghi vivi %d | Cibo %d | Acqua %d | Legna %d | Corda %d\n", giorni, 4, mgzn->cibo, mgzn->acqua, mgzn->legna, mgzn->corda);
@@ -38,8 +68,38 @@ int menu_accampamento(int giorni, magazzino* mgzn){
     return scelta_giornaliera;
 }
 
-void sera(void){
+naufrago* sera(naufrago* head, magazzino* mgzn){
+    printf("SERA\n");
+    naufrago* appoggio = head;
+    while(appoggio != NULL){
+        naufrago* successivo = appoggio->next;
+        if(mgzn->cibo > 0){
+            mgzn->cibo -= 1; 
+        } else {
+            printf("Manca cibo, il naufrago %d perde 2 punti salute\n", appoggio->nome);
+            appoggio->punti_salute -= 2;
+        }
+        if(mgzn->acqua > 0){
+            mgzn->acqua -= 1; 
+        } else {
+            printf("Manca acqua, il naufrago %d perde 2 punti salute\n", appoggio->nome);
+            appoggio->punti_salute -= 2;
+        }
+        if(appoggio->punti_salute <= 0){
+            printf("Il naufrago %d è morto per mancanza di risorse vitali (cibo o acqua)\n", appoggio->nome);
+            head = rimuovi_naufrago(head, appoggio->nome);
+        }
+        appoggio = successivo;
+    }
+    if(head == NULL){
+        printf("GAME OVER\n Nessuno è sopravvissuto all'isola\n");
+        menu_principale();
+    } else if (giorni_trascorsi == 30){ //&& missione faro non completata
+        printf("E' arrivata la stagione degli uragani, la natura ha fatto il suo corso...\n");
+    }
+    //CHI DI DOVERE APPLICHERA' EFFETTI SERALI
     giorni_trascorsi += 1;
+    return head;
 }
 
 naufrago* risolvi_casella(naufrago* head, naufrago* scelto, char matrix[][9], int visibilita[][9], int riga, int colonna, magazzino* mgzn){
@@ -60,8 +120,11 @@ naufrago* risolvi_casella(naufrago* head, naufrago* scelto, char matrix[][9], in
                 if(moneta == 1 && (mgzn->cibo >= 2)){
                     printf("Perso, ti hanno rubato 2 di cibo\n");
                     mgzn->cibo -= 2;
+                    break;
+                } else {
+                    printf("Sono scappate\n");
+                    break;
                 }
-                break;
                     }
             case 4: {
                 printf("Hai incontrato un cinghiale!\n");
@@ -73,7 +136,7 @@ naufrago* risolvi_casella(naufrago* head, naufrago* scelto, char matrix[][9], in
                         scelto->punti_salute -= 2;
                         if(scelto->punti_salute <= 0){
                             printf("Naufrago %d morto =(\n", scelto->nome);
-                            head = rimuovi_naufrago(head, scelto->nome);
+                            rimuovi_naufrago(head, scelto->nome);
                             return head;
                         } else {
                             printf("Punti salute rimasti del naufrago: %d\n", scelto->punti_salute);
@@ -335,7 +398,7 @@ void partita(void){
     int scelta_giornaliera = menu_accampamento(giorni, mgzn);
     if(scelta_giornaliera == 1){
         head = spedizione(head, matrix, visibilita, mgzn);
-        sera();
+        head = sera(head, mgzn);
     } else if (scelta_giornaliera == 2){
 
     } else if (scelta_giornaliera == 3){
