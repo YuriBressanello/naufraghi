@@ -1,3 +1,5 @@
+se hai voglia più avanti sostituisci gli if che ritieni opportuni sostituire con switch
+
 da aggiungere in gioco.c
  * spedizione():
     - se nella direzione scrivo "wciao, sciao" mi legge il primo carattere, se riesci metti apposto sta roba sennò no
