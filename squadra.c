@@ -52,3 +52,25 @@ naufrago* trova_naufrago(naufrago* head, int n){
     }
     return NULL;
 }
+
+naufrago* rimuovi_naufrago(naufrago* head, int n){
+    if(head == NULL)
+        return NULL;
+    if(head->nome == n){ //se il naufrago da rimuovere è il primo
+        naufrago* new_head = head->next;
+        free(head);
+        return new_head;
+    }
+    naufrago* prev = head;
+    naufrago* curr = head->next;
+    
+    while(curr!=NULL){ //nel caso il naufrago sia in mezzo alla lista
+        if(curr->nome==n){
+            prev->next = curr->next;
+            free(curr);
+            return head;
+        }
+        prev = curr;
+        curr = curr->next;
+    }
+}

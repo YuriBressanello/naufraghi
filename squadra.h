@@ -9,5 +9,6 @@ naufrago* aggiungi_naufrago(naufrago* head, naufrago* nuovo);
 magazzino* crea_magazzino(void);
 void stampa_squadra(naufrago* head);
 naufrago* trova_naufrago(naufrago* head, int n);
+naufrago* rimuovi_naufrago(naufrago* head, int n);
 
 #endif

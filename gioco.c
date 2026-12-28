@@ -42,6 +42,156 @@ void sera(void){
     giorni_trascorsi += 1;
 }
 
+naufrago* risolvi_casella(naufrago* head, naufrago* scelto, char matrix[][9], int visibilita[][9], int riga, int colonna, magazzino* mgzn){
+    if(matrix[riga][colonna] == 'f'){
+        int dado = rand()%6 + 1;
+        switch (dado) {
+            case 1:
+                printf("Hai trovato degli alberi da frutto, guadagni 2 di cibo\n");
+                mgzn->cibo += 2;
+                break;
+            case 2:
+                printf("Hai trovato dei tronchi caduti, guadagni 3 di legna\n");
+                mgzn->legna += 3;
+                break;
+            case 3: { //dentro questo switch dichiaro variabili quindi mi ci vuole le graffe sennò mi danno errore di compilazione
+                printf("Hai trovato delle scimmie ladre, sfida la sorte lanciando una moneta\n");
+                int moneta = rand()%2; // 0 -> testa, 1 -> croce
+                if(moneta == 1 && (mgzn->cibo >= 2)){
+                    printf("Perso, ti hanno rubato 2 di cibo\n");
+                    mgzn->cibo -= 2;
+                }
+                break;
+                    }
+            case 4: {
+                printf("Hai incontrato un cinghiale!\n");
+                int lancio = 0;
+                do{
+                    lancio = rand()%6 + 1;
+                    if(lancio <= 3){
+                        printf("Attacco non sufficiente (%d < colpo fatale: 3), il cinghiale ti infligge 2 di danno\n", lancio);
+                        scelto->punti_salute -= 2;
+                        if(scelto->punti_salute <= 0){
+                            printf("Naufrago %d morto =(\n", scelto->nome);
+                            head = rimuovi_naufrago(head, scelto->nome);
+                            return head;
+                        } else {
+                            printf("Punti salute rimasti del naufrago: %d\n", scelto->punti_salute);
+                        }
+                    }else if(lancio > 3){
+                        printf("Il cinghiale è stato sconfitto (%d > 3), guadagni 4 di cibo\n", lancio);
+                        mgzn->cibo += 4;
+                    }
+                }while(lancio < 3);
+                break;
+                    }
+            case 5: {
+                printf("Hai incontrato un serpente!\n");
+                int lancio = 0;
+                do{
+                    lancio = rand()%6 + 1;
+                    if(lancio <= 3){
+                        printf("Attacco non sufficiente (%d < colpo fatale: 3), il serpente ti infligge 3 di danno\n", lancio);
+                        scelto->punti_salute -= 3;
+                        if(scelto->punti_salute <= 0){
+                            printf("Naufrago %d morto =(\n", scelto->nome);
+                            head = rimuovi_naufrago(head, scelto->nome);
+                            return head;
+                        } else {
+                            printf("Punti salute rimasti del naufrago: %d\n", scelto->punti_salute);
+                        }
+                    }else if(lancio > 3){
+                        printf("Il serpente è stato sconfitto (%d > 3)\n", lancio);
+                    }
+                }while(lancio < 3);
+                break;
+                    }
+            case 6:
+                printf("Hai trovato dei rovi spinosi, ti infliggono 2 di danno ma guadagni 1 di legna\n");
+                scelto->punti_salute -= 2;
+                if(scelto->punti_salute <= 0){
+                    printf("Naufrago %d morto, non riesce a portare la legna al magazzino\n", scelto->nome);
+                    head = rimuovi_naufrago(head, scelto->nome);
+                    return head;
+                } else {
+                    mgzn->legna += 1;
+                    break;
+                }
+        }
+    } else if(matrix[riga][colonna] == 'p'){
+        int dado = rand()%6 + 1;
+        if(dado == 1 || dado == 2){
+            printf("Le sanguisughe ti infliggono 2 di danno\n");
+            scelto->punti_salute -= 2;
+            if(scelto->punti_salute <= 0){
+                printf("Naufrago %d morto =(\n", scelto->nome);
+                head = rimuovi_naufrago(head, scelto->nome);
+                return head;
+            } 
+        }else {
+            printf("Hai guadagnato 1 di cibo\n");
+            mgzn->cibo += 1;
+        }
+    } else if(matrix[riga][colonna] == 'c'){
+        for (int r = riga - 1; r <= riga + 1; r++) {
+            for (int c = colonna - 1; c <= colonna + 1; c++) {
+                //da riga/colonna -1 a riga/colonna +1 prendo il quadrato della collina
+                if (r >= 0 && r <= 8 && c >= 0 && c <= 8) { //non esco dai bordi
+                    if (visibilita[r][c] == 0) {
+                        visibilita[r][c] = 1;
+                    }
+                }
+            }
+        }
+    } else if(matrix[riga][colonna] == 'o'){
+        if(visibilita[riga][colonna] == 2){
+            printf("Sei arrivato ad una sorgente già scoperta, hai guadagnato 2 di acqua!\n");
+            mgzn->acqua += 2;
+        } else {
+            printf("Hai trovato una sorgente! Hai guadagnato 4 di acqua\n");
+            mgzn->acqua += 4;
+        }
+    } else if(matrix[riga][colonna] == 'b'){
+        int dado = rand()%6 + 1;
+        switch (dado){
+            case 1:
+                printf("Hai trovato conchiglie e sabbia, non succede nulla di particolarmente strano\n");
+                break;
+            case 2:
+                printf("Hai trovato granchi, guadagni 2 di cibo\n");
+                mgzn->cibo += 2;
+                break;
+            case 3:
+                printf("Hai trovato del legname spiaggiato, guadagni 3 di legna\n");
+                mgzn->legna += 3;
+                break;
+            case 4:
+                printf("Hai trovato un barile galleggiante, guadagni 1 corda e 1 di cibo\n");
+                mgzn->corda += 1;
+                mgzn->cibo += 1;
+                break;
+            case 5: {
+                int danno = rand()%6 + 1;
+                scelto->punti_salute -= danno;
+                if(scelto->punti_salute <= 0){
+                    printf("Hai incontrato degli scogli taglienti ed il naufrago %d è morto", scelto->nome);
+                    head = rimuovi_naufrago(head, scelto->nome);
+                    return head;
+                } else {
+                    printf("Punti salute rimasti del naufrago: %d", scelto->punti_salute);
+                    break;
+                }
+                    }
+            case 6:
+                printf("WOOOOO, hai incontrato un nuovo naufrago, il team si allarga!");
+                naufrago* nuovo = crea_naufrago();
+                head = aggiungi_naufrago(head, nuovo);
+                break;
+        }
+    }
+    return head; //termina qua perchè sentiero lo gestisco in spedizione();
+}
+
 void spedizione(naufrago* head, char matrix[][9], int visibilita[][9]){
     printf("Scegli un naufrago, ne devi scegliere uno con almeno 3 punti salute, queste sono le statistiche:\n");
     stampa_squadra(head);

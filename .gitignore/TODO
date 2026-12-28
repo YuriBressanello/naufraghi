@@ -1,8 +1,4 @@
-Da aggiungere funzioni in list.c:
-
-- che rimuove un naufrago
-- che libera l'heap
-
 da aggiungere in gioco.c
  * spedizione():
     - se nella direzione scrivo "wciao, sciao" mi legge il primo carattere, se riesci metti apposto sta roba sennò no
+    - testare rivela_casella();
