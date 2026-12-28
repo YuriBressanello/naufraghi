@@ -69,7 +69,7 @@ naufrago* risolvi_casella(naufrago* head, naufrago* scelto, char matrix[][9], in
                 do{
                     lancio = rand()%6 + 1;
                     if(lancio <= 3){
-                        printf("Attacco non sufficiente (%d < colpo fatale: 3), il cinghiale ti infligge 2 di danno\n", lancio);
+                        printf("Attacco non sufficiente (%d <= colpo fatale: 3), il cinghiale ti infligge 2 di danno\n", lancio);
                         scelto->punti_salute -= 2;
                         if(scelto->punti_salute <= 0){
                             printf("Naufrago %d morto =(\n", scelto->nome);
@@ -82,7 +82,7 @@ naufrago* risolvi_casella(naufrago* head, naufrago* scelto, char matrix[][9], in
                         printf("Il cinghiale è stato sconfitto (%d > 3), guadagni 4 di cibo\n", lancio);
                         mgzn->cibo += 4;
                     }
-                }while(lancio < 3);
+                }while(lancio <= 3);
                 break;
                     }
             case 5: {
@@ -91,7 +91,7 @@ naufrago* risolvi_casella(naufrago* head, naufrago* scelto, char matrix[][9], in
                 do{
                     lancio = rand()%6 + 1;
                     if(lancio <= 3){
-                        printf("Attacco non sufficiente (%d < colpo fatale: 3), il serpente ti infligge 3 di danno\n", lancio);
+                        printf("Attacco non sufficiente (%d <= colpo fatale: 3), il serpente ti infligge 3 di danno\n", lancio);
                         scelto->punti_salute -= 3;
                         if(scelto->punti_salute <= 0){
                             printf("Naufrago %d morto =(\n", scelto->nome);
@@ -103,7 +103,7 @@ naufrago* risolvi_casella(naufrago* head, naufrago* scelto, char matrix[][9], in
                     }else if(lancio > 3){
                         printf("Il serpente è stato sconfitto (%d > 3)\n", lancio);
                     }
-                }while(lancio < 3);
+                }while(lancio <= 3);
                 break;
                     }
             case 6:
@@ -121,7 +121,7 @@ naufrago* risolvi_casella(naufrago* head, naufrago* scelto, char matrix[][9], in
     } else if(matrix[riga][colonna] == 'p'){
         int dado = rand()%6 + 1;
         if(dado == 1 || dado == 2){
-            printf("Le sanguisughe ti infliggono 2 di danno\n");
+            printf("Hai incontrato delle sanguisughe, ti hanno inflitto 2 di danno\n");
             scelto->punti_salute -= 2;
             if(scelto->punti_salute <= 0){
                 printf("Naufrago %d morto =(\n", scelto->nome);
@@ -129,10 +129,11 @@ naufrago* risolvi_casella(naufrago* head, naufrago* scelto, char matrix[][9], in
                 return head;
             } 
         }else {
-            printf("Hai guadagnato 1 di cibo\n");
+            printf("Dalla palude guadagni 1 di cibo\n");
             mgzn->cibo += 1;
         }
     } else if(matrix[riga][colonna] == 'c'){
+        printf("Hai trovato una collina! Ora vedi tutte le caselle adiacenti ad essa\n");
         for (int r = riga - 1; r <= riga + 1; r++) {
             for (int c = colonna - 1; c <= colonna + 1; c++) {
                 //da riga/colonna -1 a riga/colonna +1 prendo il quadrato della collina
@@ -192,7 +193,7 @@ naufrago* risolvi_casella(naufrago* head, naufrago* scelto, char matrix[][9], in
     return head; //termina qua perchè sentiero lo gestisco in spedizione();
 }
 
-void spedizione(naufrago* head, char matrix[][9], int visibilita[][9]){
+naufrago* spedizione(naufrago* head, char matrix[][9], int visibilita[][9], magazzino* mgzn){
     printf("Scegli un naufrago, ne devi scegliere uno con almeno 3 punti salute, queste sono le statistiche:\n");
     stampa_squadra(head);
     printf("Scegli in base al nome (numero da 1 a %d): ", contatore_universale-1);
@@ -223,6 +224,7 @@ void spedizione(naufrago* head, char matrix[][9], int visibilita[][9]){
     int countA = 1;
     int countS = 1;
     int countD = 1;
+    int nome_scelto = scelto->nome;
     for(int i = 1; i < 9; i++){
         printf("Selezionare una direzione di marcia: ");
         char direzione = 0;
@@ -243,6 +245,8 @@ void spedizione(naufrago* head, char matrix[][9], int visibilita[][9]){
                     rivela_sentiero(matrix, visibilita, riga-1, colonna);
                     printf("Hai visitato un sentiero, ti viene rivelato il percorso\n");
                 }
+                head = risolvi_casella(head, scelto, matrix, visibilita, riga-1, colonna, mgzn);
+                if(trova_naufrago(head, nome_scelto) == NULL) break; //controllo se il naufrago in spedizione è morto o no
                 visibilita[riga-1][colonna] = 2;
                 riga -= 1;
                 countW += 1;
@@ -258,6 +262,8 @@ void spedizione(naufrago* head, char matrix[][9], int visibilita[][9]){
                     rivela_sentiero(matrix, visibilita, riga, colonna-1);
                     printf("Hai visitato un sentiero, ti viene rivelato il percorso\n");
                 }
+                head = risolvi_casella(head, scelto, matrix, visibilita, riga, colonna-1, mgzn);
+                if(trova_naufrago(head, nome_scelto) == NULL) break;
                 visibilita[riga][colonna-1] = 2;
                 colonna -= 1;
                 countA += 1;
@@ -273,6 +279,8 @@ void spedizione(naufrago* head, char matrix[][9], int visibilita[][9]){
                     rivela_sentiero(matrix, visibilita, riga+1, colonna);
                     printf("Hai visitato un sentiero, ti viene rivelato il percorso\n");
                 }
+                head = risolvi_casella(head, scelto, matrix, visibilita, riga+1, colonna, mgzn);
+                if(trova_naufrago(head, nome_scelto) == NULL) break;
                 visibilita[riga+1][colonna] = 2;
                 riga += 1;
                 countS += 1;
@@ -288,6 +296,8 @@ void spedizione(naufrago* head, char matrix[][9], int visibilita[][9]){
                     rivela_sentiero(matrix, visibilita, riga, colonna+1);
                     printf("Hai visitato un sentiero, ti viene rivelato il percorso\n");
                 }
+                head = risolvi_casella(head, scelto, matrix, visibilita, riga, colonna+1, mgzn);
+                if(trova_naufrago(head, nome_scelto) == NULL) break;
                 visibilita[riga][colonna+1] = 2;
                 colonna += 1;
                 countD += 1;
@@ -307,7 +317,7 @@ void spedizione(naufrago* head, char matrix[][9], int visibilita[][9]){
             while(getchar() != '\n');
         }
     }
-
+    return head;
 }
 
 void partita(void){
@@ -324,7 +334,7 @@ void partita(void){
     }
     int scelta_giornaliera = menu_accampamento(giorni, mgzn);
     if(scelta_giornaliera == 1){
-        spedizione(head, matrix, visibilita);
+        head = spedizione(head, matrix, visibilita, mgzn);
         sera();
     } else if (scelta_giornaliera == 2){
 

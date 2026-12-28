@@ -6,7 +6,7 @@
 int menu_accampamento(int giorni, magazzino* mgzn);
 void sera(void);
 naufrago* risolvi_casella(naufrago* head, naufrago* scelto, char matrix[][9], int visibilita[][9], int riga, int colonna, magazzino* mgzn);
-void spedizione(naufrago* head, char matrix[][9], int visibilita[][9]);
+naufrago* spedizione(naufrago* head, char matrix[][9], int visibilita[][9], magazzino *mgzn);
 void partita(void);
 
 #endif
